@@ -1,0 +1,38 @@
+# .github/workflows/mirror.yml in signnow/sn-api-helper-mcp (public).
+# Pushes main and tags to the private copy SignNowInc/sn-api-helper-mcp, where Snyk scans it.
+# Setup (needs admin): an SSH key pair; public half = deploy key with write access on
+# SignNowInc/sn-api-helper-mcp; private half = secret MIRROR_DEPLOY_KEY in signnow/sn-api-helper-mcp.
+# Until the secret exists the job skips, so the file is safe to merge first.
+# Trigger: push to main (D-16 option c: public -> private mirrors exist for scan coverage).
+name: mirror
+on:
+  push:
+    branches: [main]
+    tags: ['*']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: mirror
+  cancel-in-progress: false
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    env:
+      HAS_KEY: ${{ secrets.MIRROR_DEPLOY_KEY != '' }}
+    steps:
+      - if: env.HAS_KEY != 'true'
+        run: echo "::notice::MIRROR_DEPLOY_KEY is not set - mirror skipped"
+      - if: env.HAS_KEY == 'true'
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - if: env.HAS_KEY == 'true'
+        uses: webfactory/ssh-agent@v0.9.0
+        with:
+          ssh-private-key: ${{ secrets.MIRROR_DEPLOY_KEY }}
+      - if: env.HAS_KEY == 'true'
+        run: |
+          git remote add mirror git@github.com:SignNowInc/sn-api-helper-mcp.git
+          git push mirror refs/remotes/origin/main:refs/heads/main --force
+          git push mirror --tags --force
