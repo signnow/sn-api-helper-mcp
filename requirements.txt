@@ -1,10 +1,16 @@
 # Pinned dependency tree for the Snyk SCA and license checks. Snyk does not read
-# pyproject.toml. Regenerate it when the dependencies in pyproject.toml change:
-#   uv pip compile pyproject.toml --python-version 3.10 --no-header -o requirements.txt
+# pyproject.toml. The file is universal: environment markers pin one version per
+# Python release, so pip resolves it on any supported Python. Regenerate it when
+# the dependencies in pyproject.toml change:
+#   uv pip compile pyproject.toml --universal --python-version 3.10 --no-header -o requirements.txt
 
-aiofile==3.8.8
+aiofile==3.8.8 ; python_full_version < '3.11'
     # via py-key-value-aio
-annotated-doc==0.0.6
+aiofile==3.14.0 ; python_full_version >= '3.11'
+    # via py-key-value-aio
+annotated-doc==0.0.6 ; python_full_version < '3.11'
+    # via typer
+annotated-doc==0.0.7 ; python_full_version >= '3.11'
     # via typer
 annotated-types==0.8.0
     # via pydantic
@@ -23,45 +29,65 @@ attrs==26.1.0
     #   jsonschema
     #   jsonschema-path
     #   referencing
-authlib==1.9.12
+authlib==1.9.12 ; python_full_version < '3.11'
     # via fastmcp-slim
 beartype==0.23.1
+    # via
+    #   fastmcp-slim
+    #   py-key-value-aio
+cachetools==7.3.6 ; python_full_version < '3.11'
     # via py-key-value-aio
-cachetools==7.3.6
+cachetools==8.0.5 ; python_full_version >= '3.11'
     # via py-key-value-aio
-caio==0.9.25
+caio==0.9.25 ; python_full_version < '3.11'
+    # via aiofile
+caio==1.0.0 ; python_full_version >= '3.11'
     # via aiofile
 certifi==2026.11.20
     # via
     #   fastmcp-slim
     #   httpcore
     #   httpx
-cffi==2.1.1
+cffi==2.1.1 ; platform_python_implementation != 'PyPy'
     # via cryptography
 click==8.5.1
     # via uvicorn
+colorama==0.4.6 ; sys_platform == 'win32'
+    # via typer
 cryptography==51.0.1
     # via
     #   authlib
     #   joserfc
     #   pyjwt
-cyclopts==4.25.3
+cyclopts==4.25.3 ; python_full_version < '3.11'
     # via fastmcp-slim
-dnspython==2.8.0
+cyclopts==5.8.1 ; python_full_version >= '3.11'
+    # via fastmcp-slim
+dnspython==2.8.0 ; python_full_version < '3.11'
+    # via email-validator
+dnspython==2.9.2 ; python_full_version >= '3.11'
     # via email-validator
 docstring-parser==0.18.0
     # via cyclopts
 email-validator==2.4.0
-    # via pydantic
+    # via
+    #   fastmcp-slim
+    #   pydantic
 exceptiongroup==1.3.2
     # via
     #   anyio
     #   fastmcp-slim
-fastmcp==4.1.8
+fastmcp==4.1.8 ; python_full_version < '3.11'
     # via sn-api-helper-mcp (pyproject.toml)
-fastmcp-slim==4.1.8
+fastmcp==4.2.11 ; python_full_version >= '3.11'
+    # via sn-api-helper-mcp (pyproject.toml)
+fastmcp-slim==4.1.8 ; python_full_version < '3.11'
     # via fastmcp
-griffelib==2.3.0
+fastmcp-slim==4.2.11 ; python_full_version >= '3.11'
+    # via fastmcp
+griffelib==2.3.0 ; python_full_version < '3.11'
+    # via fastmcp-slim
+griffelib==2.5.0 ; python_full_version >= '3.11'
     # via fastmcp-slim
 h11==0.16.0
     # via
@@ -70,24 +96,34 @@ h11==0.16.0
     #   uvicorn
 httpcore==1.0.9
     # via httpx
-httpcore2==2.14.0
+httpcore2==2.14.0 ; python_full_version < '3.11' and sys_platform != 'emscripten'
+    # via httpx2
+httpcore2==2.18.1 ; python_full_version >= '3.11' and sys_platform != 'emscripten'
     # via httpx2
 httpx==0.29.0
     # via sn-api-helper-mcp (pyproject.toml)
-httpx2==2.14.0
+httpx2==2.14.0 ; python_full_version < '3.11'
     # via
     #   fastmcp-slim
     #   mcp
+httpx2==2.18.1 ; python_full_version >= '3.11'
+    # via
+    #   fastmcp-slim
+    #   mcp
+httpx2-jsfetch==1.0 ; python_full_version >= '3.12' and sys_platform == 'emscripten'
+    # via httpx2
 idna==3.22
     # via
     #   anyio
     #   email-validator
     #   httpx
     #   httpx2
-joserfc==1.7.7
+joserfc==1.7.7 ; python_full_version < '3.11'
     # via
     #   authlib
     #   fastmcp-slim
+joserfc==1.8.0 ; python_full_version >= '3.11'
+    # via fastmcp-slim
 jsonref==1.1.0
     # via fastmcp-slim
 jsonschema==4.26.0
@@ -100,9 +136,15 @@ jsonschema-specifications==2025.9.1
     # via jsonschema
 markdown-it-py==4.4.0
     # via rich
-mcp==2.3.0
+mcp==2.3.0 ; python_full_version < '3.11'
     # via fastmcp-slim
-mcp-types==2.3.0
+mcp==2.4.0 ; python_full_version >= '3.11'
+    # via fastmcp-slim
+mcp-types==2.3.0 ; python_full_version < '3.11'
+    # via
+    #   fastmcp-slim
+    #   mcp
+mcp-types==2.4.0 ; python_full_version >= '3.11'
     # via
     #   fastmcp-slim
     #   mcp
@@ -118,11 +160,17 @@ packaging==26.4
     # via fastmcp-slim
 pathable==0.6.0
     # via jsonschema-path
-platformdirs==4.12.4
+platformdirs==4.12.4 ; python_full_version < '3.11'
     # via fastmcp-slim
-py-key-value-aio==0.4.6
+platformdirs==4.16.0 ; python_full_version >= '3.11'
     # via fastmcp-slim
-pycparser==3.11
+py-key-value-aio==0.4.6 ; python_full_version < '3.11'
+    # via fastmcp-slim
+py-key-value-aio==0.5.0 ; python_full_version >= '3.11'
+    # via fastmcp-slim
+pycparser==3.11 ; python_full_version < '3.11' and implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
+    # via cffi
+pycparser==3.12 ; python_full_version >= '3.11' and implementation_name != 'PyPy' and platform_python_implementation != 'PyPy'
     # via cffi
 pydantic==2.14.4
     # via
@@ -135,7 +183,9 @@ pydantic==2.14.4
     #   typer
 pydantic-core==2.50.5
     # via pydantic
-pydantic-settings==2.15.0
+pydantic-settings==2.15.0 ; python_full_version < '3.11'
+    # via fastmcp-slim
+pydantic-settings==2.16.4 ; python_full_version >= '3.11'
     # via fastmcp-slim
 pygments==2.21.0
     # via
@@ -149,10 +199,16 @@ python-dotenv==1.2.4
     # via
     #   fastmcp-slim
     #   pydantic-settings
-python-multipart==0.0.32
+python-multipart==0.0.32 ; python_full_version < '3.11'
     # via
     #   fastmcp-slim
     #   mcp
+python-multipart==0.0.37 ; python_full_version >= '3.11'
+    # via
+    #   fastmcp-slim
+    #   mcp
+pywin32==312 ; sys_platform == 'win32'
+    # via mcp
 pyyaml==6.0.5
     # via
     #   fastmcp-slim
@@ -170,26 +226,40 @@ rich==15.0.0
     #   typer
 rich-rst==2.2.0
     # via cyclopts
-rpds-py==0.30.0
+rpds-py==0.30.0 ; python_full_version < '3.11'
+    # via
+    #   jsonschema
+    #   referencing
+rpds-py==2026.9.1 ; python_full_version >= '3.11'
     # via
     #   jsonschema
     #   referencing
 shellingham==1.5.4
     # via typer
-sse-starlette==3.5.1
+sse-starlette==3.5.1 ; python_full_version < '3.11'
     # via mcp
-starlette==1.7.0
+sse-starlette==4.0.1 ; python_full_version >= '3.11'
+    # via mcp
+starlette==1.7.0 ; python_full_version < '3.11'
     # via
     #   fastmcp-slim
     #   mcp
     #   sse-starlette
-tomli==2.5.0
-    # via cyclopts
-truststore==0.10.5
+starlette==1.11.2 ; python_full_version >= '3.11'
     # via
+    #   fastmcp-slim
+    #   mcp
+    #   sse-starlette
+tomli==2.5.0 ; python_full_version < '3.11'
+    # via cyclopts
+truststore==0.10.5 ; sys_platform != 'emscripten'
+    # via
+    #   fastmcp-slim
     #   httpcore2
     #   httpx2
-typer==0.29.1
+typer==0.29.1 ; python_full_version < '3.11'
+    # via sn-api-helper-mcp (pyproject.toml)
+typer==0.29.5 ; python_full_version >= '3.11'
     # via sn-api-helper-mcp (pyproject.toml)
 typing-extensions==4.16.0
     # via
@@ -205,6 +275,7 @@ typing-extensions==4.16.0
     #   py-key-value-aio
     #   pydantic
     #   pydantic-core
+    #   pydantic-settings
     #   pyjwt
     #   referencing
     #   starlette
@@ -215,13 +286,21 @@ typing-inspection==0.4.5
     #   mcp
     #   pydantic
     #   pydantic-settings
-uncalled-for==0.5.0
+uncalled-for==0.5.0 ; python_full_version < '3.11'
     # via fastmcp-slim
-uvicorn==0.54.0
+uncalled-for==0.7.0 ; python_full_version >= '3.11'
+    # via fastmcp-slim
+uvicorn==0.54.0 ; python_full_version < '3.11'
+    # via
+    #   fastmcp-slim
+    #   mcp
+uvicorn==0.58.0 ; python_full_version >= '3.11'
     # via
     #   fastmcp-slim
     #   mcp
 watchfiles==1.3.0
     # via fastmcp-slim
-websockets==16.1.1
+websockets==16.1.1 ; python_full_version < '3.11'
+    # via fastmcp-slim
+websockets==17.4 ; python_full_version >= '3.11'
     # via fastmcp-slim
